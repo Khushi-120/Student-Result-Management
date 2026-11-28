@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack | Student Result Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h2 class="logo">EduTrack.</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#about">About</a>
+            <a href="#login">Login</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+
+        <section class="hero-content">
+            <span class="tag">SMART ACADEMIC MANAGEMENT</span>
+
+            <h1>Manage Results.<br>
+                Empower Students.</h1>
+
+            <p>
+                A simple and smart platform to manage student
+                academic records, marks and examination results.
+            </p>
+
+            <a href="#login" class="primary-btn">Get Started →</a>
+        </section>
+
+        <section class="login-card" id="login">
+
+            <h2>Welcome Back!</h2>
+            <p>Login to access your academic dashboard.</p>
+
+            <form action="php/login.php" method="POST">
+
+                <label for="username">Username</label>
+                <input type="text" id="username"
+                    name="username"
+                    placeholder="Enter your username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                    name="password"
+                    placeholder="Enter your password" required>
+
+                <button type="submit">Login to Dashboard</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer id="about">
+        <p>© 2026 EduTrack | Student Result Management System</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
