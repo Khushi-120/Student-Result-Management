@@ -334,12 +334,56 @@ function updateDashboard() {
 
 }
 
+function validateStudentInputs() {
+
+    const name = document.getElementById("name").value.trim();
+    const roll = document.getElementById("roll").value.trim();
+
+    const marks = [
+        "subject1",
+        "subject2",
+        "subject3",
+        "subject4",
+        "subject5"
+    ];
+
+    // Validate student name
+    if (!/^[A-Za-z][A-Za-z .'-]*$/.test(name)) {
+        alert("Please enter a valid student name. Numbers are not allowed.");
+        return false;
+    }
+
+    // Validate roll number
+    if (!/^[0-9]+$/.test(roll)) {
+        alert("Roll number must contain digits only.");
+        return false;
+    }
+
+    // Validate subject marks
+    for (let i = 0; i < marks.length; i++) {
+
+        const value = document.getElementById(marks[i]).value;
+        const mark = Number(value);
+
+        if (value === "" || !Number.isInteger(mark) || mark < 0 || mark > 100) {
+            alert("All subject marks must be whole numbers between 0 and 100.");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
 
 // ADD OR UPDATE STUDENT
 
 studentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
+        if (!validateStudentInputs()) {
+        return;
+    }
 
 
     const id = document.getElementById("editId").value;
