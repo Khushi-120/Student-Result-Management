@@ -1,70 +1,483 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduTrack | Student Result Management</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>ResultBook | Student Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+   <link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-    <header class="navbar">
-        <h2 class="logo">EduTrack.</h2>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>ResultBook</h2>
+                <span>ACADEMIC PORTAL</span>
+            </div>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+
         <nav>
-            <a href="index.html">Home</a>
-            <a href="#about">About</a>
-            <a href="#login">Login</a>
+            <a href="#dashboard" class="nav-link active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#students" class="nav-link">
+                <span>♙</span> Students
+            </a>
+
+            <a href="#registration" class="nav-link">
+                <span>＋</span> Add Student
+            </a>
+
+            <a href="#results" class="nav-link">
+                <span>▤</span> Results
+            </a>
         </nav>
-    </header>
 
-    <main class="hero">
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <h4>Need assistance?</h4>
+                <p>Manage academic records with ease.</p>
+                <a href="#about">Learn more →</a>
+            </div>
 
-        <section class="hero-content">
-            <span class="tag">SMART ACADEMIC MANAGEMENT</span>
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Academic Office</small>
+                </div>
+            </div>
+        </div>
+    </aside>
 
-            <h1>Manage Results.<br>
-                Empower Students.</h1>
 
-            <p>
-                A simple and smart platform to manage student
-                academic records, marks and examination results.
-            </p>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-            <a href="#login" class="primary-btn">Get Started →</a>
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h3>Academic Dashboard</h3>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" id="themeToggle" title="Toggle theme">
+                    ☾
+                </button>
+
+                <div class="admin-badge">
+                    <span class="online-dot"></span>
+                    System Online
+                </div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section">
+
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="eyebrow">ACADEMIC SESSION 2026–27</span>
+                    <h1>Every result tells<br> a story of progress.</h1>
+                    <p>
+                        Welcome to your academic control centre.
+                        Track student performance and manage results in one place.
+                    </p>
+
+                    <a href="#registration" class="primary-btn">
+                        + Register Student
+                    </a>
+                </div>
+
+                <div class="banner-art">
+                    <div class="art-circle circle-one"></div>
+                    <div class="art-circle circle-two"></div>
+                    <div class="art-card">
+                        <span>✦</span>
+                        <h2>Excellence</h2>
+                        <p>Starts with progress.</p>
+                        <div class="art-line"></div>
+                        <div class="art-line short"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">AT A GLANCE</span>
+                    <h2>Performance Overview</h2>
+                </div>
+                <span class="live-label">● Live overview</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Students</span>
+                        <div class="stat-icon purple">♙</div>
+                    </div>
+                    <h2 id="totalStudents">0</h2>
+                    <p>Registered students</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Passed Students</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+                    <h2 id="passedStudents">0</h2>
+                    <p>Successfully qualified</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Failed Students</span>
+                        <div class="stat-icon red">×</div>
+                    </div>
+                    <h2 id="failedStudents">0</h2>
+                    <p>Need improvement</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Class Average</span>
+                        <div class="stat-icon blue">％</div>
+                    </div>
+                    <h2 id="averageMarks">0%</h2>
+                    <p>Overall percentage</p>
+                </div>
+
+            </div>
+
+
+            <!-- HIGHLIGHTS -->
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RECOGNITION</span>
+                    <h2>Academic Highlights</h2>
+                </div>
+            </div>
+
+            <div class="highlight-grid">
+
+                <div class="highlight-card topper-card">
+                    <div class="highlight-icon">🏆</div>
+                    <div>
+                        <span>CLASS TOPPER</span>
+                        <h3 id="topperName">Not available</h3>
+                        <p id="topperDetails">Add student results to see topper</p>
+                    </div>
+                    <div class="topper-percent" id="topperPercentage">--</div>
+                </div>
+
+                <div class="highlight-card pass-card">
+                    <div class="highlight-icon">↗</div>
+                    <div>
+                        <span>PASS RATE</span>
+                        <h3 id="passRate">0%</h3>
+                        <p>Overall student success rate</p>
+                    </div>
+                </div>
+
+            </div>
+
         </section>
 
-        <section class="login-card" id="login">
 
-            <h2>Welcome Back!</h2>
-            <p>Login to access your academic dashboard.</p>
+        <!-- REGISTRATION -->
+        <section id="registration" class="page-section">
 
-            <form action="php/login.php" method="POST">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">STUDENT MANAGEMENT</span>
+                    <h2>Register New Student</h2>
+                    <p class="section-description">
+                        Enter student details and academic marks.
+                    </p>
+                </div>
+            </div>
 
-                <label for="username">Username</label>
-                <input type="text" id="username"
-                    name="username"
-                    placeholder="Enter your username" required>
+            <div class="form-card">
 
-                <label for="password">Password</label>
-                <input type="password" id="password"
-                    name="password"
-                    placeholder="Enter your password" required>
+                <form id="studentForm">
 
-                <button type="submit">Login to Dashboard</button>
+                    <input type="hidden" id="editId">
 
-            </form>
+                    <div class="form-heading">
+                        <div class="form-heading-icon">♙</div>
+                        <div>
+                            <h3>Student Information</h3>
+                            <p>Fields marked with * are required.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">Student Name *</label>
+                            <input type="text" id="name"
+                                placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roll">Roll Number *</label>
+                            <input type="text" id="roll"
+                                placeholder="e.g. 101" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="studentClass">Class / Semester *</label>
+                            <select id="studentClass" required>
+                                <option value="">Select class</option>
+                                <option>B.Tech CSE - 1st Year</option>
+                                <option>B.Tech CSE - 2nd Year</option>
+                                <option>B.Tech CSE - 3rd Year</option>
+                                <option>B.Tech CSE - 4th Year</option>
+                                <option>B.Tech IT - 1st Year</option>
+                                <option>B.Tech IT - 2nd Year</option>
+                                <option>B.Tech IT - 3rd Year</option>
+                                <option>B.Tech IT - 4th Year</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email"
+                                placeholder="student@example.com">
+                        </div>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <div class="form-heading">
+                        <div class="form-heading-icon marks-icon">▤</div>
+                        <div>
+                            <h3>Academic Performance</h3>
+                            <p>Enter marks obtained in each subject (out of 100).</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="subject1">Mathematics *</label>
+                            <input type="number" id="subject1"
+                                min="0" max="100" placeholder="0 - 100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject2">Data Structures *</label>
+                            <input type="number" id="subject2"
+                                min="0" max="100" placeholder="0 - 100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject3">DBMS *</label>
+                            <input type="number" id="subject3"
+                                min="0" max="100" placeholder="0 - 100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject4">Operating Systems *</label>
+                            <input type="number" id="subject4"
+                                min="0" max="100" placeholder="0 - 100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject5">Web Technology *</label>
+                            <input type="number" id="subject5"
+                                min="0" max="100" placeholder="0 - 100" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="secondary-btn" id="resetBtn">
+                            Clear Form
+                        </button>
+
+                        <button type="submit" class="primary-btn">
+                            <span id="submitText">Save Student →</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
 
         </section>
+
+
+        <!-- STUDENTS -->
+        <section id="students" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DATABASE RECORDS</span>
+                    <h2>Student Directory</h2>
+                    <p class="section-description">
+                        Search, filter and manage registered students.
+                    </p>
+                </div>
+
+                <button class="primary-btn" onclick="window.print()">
+                    Print Records
+                </button>
+            </div>
+
+            <div class="table-card">
+
+                <div class="table-toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="searchInput"
+                            placeholder="Search by name or roll number...">
+                    </div>
+
+                    <select id="filterClass">
+                        <option value="">All Classes</option>
+                        <option>B.Tech CSE - 1st Year</option>
+                        <option>B.Tech CSE - 2nd Year</option>
+                        <option>B.Tech CSE - 3rd Year</option>
+                        <option>B.Tech CSE - 4th Year</option>
+                        <option>B.Tech IT - 1st Year</option>
+                        <option>B.Tech IT - 2nd Year</option>
+                        <option>B.Tech IT - 3rd Year</option>
+                        <option>B.Tech IT - 4th Year</option>
+                    </select>
+
+                    <select id="filterStatus">
+                        <option value="">All Results</option>
+                        <option value="Pass">Passed</option>
+                        <option value="Fail">Failed</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STUDENT</th>
+                                <th>ROLL NO.</th>
+                                <th>CLASS</th>
+                                <th>TOTAL</th>
+                                <th>PERCENTAGE</th>
+                                <th>GRADE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody">
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 records</span>
+                    <span>ResultBook Academic Portal</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section id="results" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ACADEMIC REPORT</span>
+                    <h2>Result Summary</h2>
+                    <p class="section-description">
+                        Review individual student performance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="result-summary" id="resultSummary">
+                <p>No student results available yet.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ABOUT THE PROJECT</span>
+                    <h2>About ResultBook</h2>
+                </div>
+            </div>
+
+            <div class="form-card about-card">
+                <h2>Student Result Management System</h2>
+
+                <p>
+                    ResultBook is a student result management application
+                    designed to simplify academic record management.
+                    It allows administrators to register students,
+                    maintain marks, calculate grades and view performance.
+                </p>
+
+                <h3>Technologies Used</h3>
+
+                <div class="tech-tags">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                    <span>LocalStorage</span>
+                    <span>PHP (Backend Integration)</span>
+                    <span>MySQL (Backend Integration)</span>
+                </div>
+
+                <h3>Project Objective</h3>
+
+                <p>
+                    To provide a simple and organized platform for
+                    maintaining student academic records and generating
+                    examination results.
+                </p>
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>© 2026 ResultBook. Student Result Management System.</p>
+            <span>Designed for academic excellence.</span>
+        </footer>
 
     </main>
 
-    <footer id="about">
-        <p>© 2026 EduTrack | Student Result Management System</p>
-    </footer>
-
-    <script src="js/script.js"></script>
+</div>
 
 </body>
 </html>
