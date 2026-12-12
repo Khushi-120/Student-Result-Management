@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResultBook | Parent Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --purple:#6d28d9;
+    --dark:#24143d;
+    --light:#f6f3fc;
+    --muted:#887e99;
+    --border:#eee9f5;
+    --white:#fff;
+}
+* {margin:0;padding:0;box-sizing:border-box;}
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--light);
+    color:#281d3b;
+    min-height:100vh;
+}
+header {
+    background:linear-gradient(110deg,#24143d,#49217b);
+    color:white;
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:10;
+    box-shadow:0 5px 20px #24143d22;
+}
+.logo {font-size:24px;font-weight:800;letter-spacing:-1px;}
+.logo span {color:#c4a1ff;}
+.nav {display:flex;align-items:center;gap:22px;}
+.nav a {
+    text-decoration:none;
+    color:#eee4ff;
+    font-size:13px;
+    font-weight:600;
+}
+.nav a:hover {color:white;}
+.container {max-width:1250px;margin:auto;padding:35px 22px;}
+.welcome {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+.welcome h1 {font-size:28px;letter-spacing:-.7px;}
+.welcome p {color:var(--muted);font-size:13px;margin-top:7px;}
+.badge {
+    padding:10px 16px;
+    background:#ede5ff;
+    color:#6d28d9;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+.student-card {
+    background:linear-gradient(115deg,#5120a6,#8052e8 65%,#a78bfa);
+    color:white;
+    border-radius:23px;
+    padding:28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 15px 35px #6d28d933;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+.student-card:after {
+    content:"";
+    position:absolute;
+    width:240px;height:240px;
+    border-radius:50%;
+    background:#ffffff12;
+    right:10%;top:-140px;
+}
+.student-info {position:relative;z-index:1;}
+.student-info small {opacity:.8;font-size:11px;font-weight:700;letter-spacing:1px;}
+.student-info h2 {font-size:25px;margin:9px 0;}
+.student-info p {font-size:12px;line-height:2;opacity:.9;}
+.student-avatar {
+    width:78px;height:78px;
+    border-radius:22px;
+    object-fit:cover;
+    background:#ffffff2b;
+    display:grid;
+    place-items:center;
+    font-size:35px;
+    border:2px solid #ffffff55;
+    position:relative;z-index:1;
+}
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:17px;
+    margin-bottom:25px;
+}
+.stat-card {
+    background:white;
+    border:1px solid var(--border);
+    padding:22px;
+    border-radius:18px;
+    box-shadow:0 5px 20px #39205e08;
+    transition:.25s;
+}
+.stat-card:hover {transform:translateY(-4px);box-shadow:0 12px 25px #39205e12;}
+.stat-top {display:flex;justify-content:space-between;align-items:center;}
+.stat-icon {
+    width:43px;height:43px;
+    display:grid;place-items:center;
+    border-radius:13px;
+    font-size:21px;
+}
+.purple {background:#f1e9ff;}
+.green {background:#e5f9ed;}
+.orange {background:#fff2df;}
+.stat-card p {color:var(--muted);font-size:12px;margin-top:15px;}
+.stat-card h2 {font-size:25px;margin-top:6px;color:#5b21b6;}
+.content-grid {
+    display:grid;
+    grid-template-columns:1.25fr .75fr;
+    gap:20px;
+    align-items:start;
+}
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 5px 20px #39205e08;
+}
+.panel h2 {font-size:17px;}
+.subtitle {color:var(--muted);font-size:12px;margin:7px 0 20px;}
+.table-wrap {width:100%;overflow-x:auto;}
+table {width:100%;border-collapse:collapse;min-width:360px;}
+th,td {
+    text-align:left;
+    padding:14px 10px;
+    border-bottom:1px solid #f1edf6;
+    font-size:12px;
+}
+th {color:var(--muted);font-size:11px;background:#faf8fd;}
+td {font-weight:600;}
+.status {
+    background:#dcfce7;color:#15803d;
+    padding:6px 10px;border-radius:20px;
+    font-size:10px;font-weight:800;
+}
+.status.fail {background:#fee2e2;color:#b91c1c;}
+.attendance-box {
+    background:#faf8ff;
+    border:1px solid #f0eafa;
+    border-radius:15px;
+    padding:18px;
+}
+.attendance-number {
+    display:flex;justify-content:space-between;
+    font-size:12px;font-weight:700;
+}
+.attendance-bar {
+    height:10px;background:#e9e3f2;
+    border-radius:20px;overflow:hidden;margin-top:14px;
+}
+.attendance-fill {
+    width:0%;height:100%;
+    background:linear-gradient(90deg,#7c3aed,#b794f6);
+    border-radius:20px;
+}
+.info-text {font-size:12px;color:var(--muted);line-height:1.8;}
+.notice {
+    display:flex;gap:13px;
+    padding:15px 0;
+    border-bottom:1px solid #f0edf5;
+}
+.notice:last-child {border-bottom:none;}
+.notice-icon {
+    flex-shrink:0;
+    width:39px;height:39px;
+    display:grid;place-items:center;
+    background:#f1e9ff;
+    border-radius:12px;font-size:18px;
+}
+.notice strong {font-size:12px;display:block;margin-bottom:6px;}
+.notice p {font-size:11px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere;}
+.empty-message {font-size:12px;color:var(--muted);padding:15px 0;}
+#loadingMessage,#errorMessage {
+    text-align:center;padding:50px 15px;
+    color:var(--purple);font-size:14px;
+}
+#errorMessage {color:#b42318;}
+footer {
+    text-align:center;padding:22px;
+    font-size:11px;color:#958ba3;
+}
+@media(max-width:850px) {
+    .content-grid {grid-template-columns:1fr;}
+}
+@media(max-width:600px) {
+    header {padding:15px 5%;flex-wrap:wrap;gap:12px;}
+    .logo {font-size:21px;}
+    .nav {gap:14px;}
+    .container {padding:25px 14px;}
+    .welcome {align-items:flex-start;flex-direction:column;}
+    .welcome h1 {font-size:23px;}
+    .student-card {padding:20px;border-radius:18px;}
+    .student-info h2 {font-size:20px;}
+    .student-avatar {width:60px;height:60px;font-size:27px;}
+    .stats-grid {grid-template-columns:1fr;gap:12px;}
+    .stat-card {padding:18px;}
+    .panel {padding:18px;}
+}
+
+.student-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.student-option {
+    border: 1px solid var(--border);
+    background: #faf8fd;
+    padding: 16px;
+    border-radius: 13px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: .2s;
+}
+
+.student-option:hover,
+.student-option.active {
+    border-color: var(--purple);
+    background: #f1e9ff;
+}
+
+.student-option strong {
+    display: block;
+    color: var(--dark);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.student-option span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+[hidden] {display:none !important;}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="logo">Result<span>Book.</span></div>
+    <nav class="nav">
+        <a href="index.html">⌂ Home</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div id="loadingMessage">Loading your dashboard...</div>
+    <div id="errorMessage" hidden></div>
+
+    <div id="dashboardContent" hidden>
+        <section class="welcome">
+            <div>
+                <h1>Parent Dashboard 👋</h1>
+                <p id="welcomeText">Stay updated with your child's academic progress.</p>
+            </div>
+            <span class="badge">PARENT PORTAL</span>
+        </section>
+
+<section class="panel" id="studentListPanel">
+    <h2>👨‍🎓 Select Student</h2>
+    <p class="subtitle">Choose a student to view their academic profile.</p>
+    <div id="studentList" class="student-list">
+        Loading students...
+    </div>
+</section>
+
+
+        <section class="student-card">
+            <div class="student-info">
+                <small>STUDENT PROFILE</small>
+                <h2 id="studentName">Student Information</h2>
+                <p id="studentDetails"></p>
+            </div>
+            <img id="studentPhoto" class="student-avatar" alt="Student photo" hidden>
+            <div id="studentAvatar" class="student-avatar">🎓</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <strong>Attendance</strong>
+                    <span class="stat-icon orange">📅</span>
+                </div>
+                <p>Attendance Percentage</p>
+                <h2 id="attendanceStat">Not Available</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <strong>Performance</strong>
+                    <span class="stat-icon purple">📊</span>
+                </div>
+                <p>Latest Result</p>
+                <h2 id="resultStat">--</h2>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <strong>Updates</strong>
+                    <span class="stat-icon green">🔔</span>
+                </div>
+                <p>Academic Notifications</p>
+                <h2 id="noticeStat">0</h2>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div>
+                <div class="panel">
+                    <h2>📅 Attendance Overview</h2>
+                    <p class="subtitle">Current semester attendance summary</p>
+                    <div class="attendance-box">
+                        <div class="attendance-number">
+                            <span>Overall Attendance</span>
+                            <strong id="attendanceNumber">Not Available</strong>
+                        </div>
+                        <div class="attendance-bar">
+                            <div class="attendance-fill" id="attendanceFill"></div>
+                        </div>
+                        <p class="info-text" id="attendanceMessage" style="margin-top:14px;">
+                            Attendance records are not available yet.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>🎓 Academic Results</h2>
+                    <p class="subtitle">Subject-wise examination performance</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Subject</th><th>Marks</th><th>Result</th></tr>
+                            </thead>
+                            <tbody id="marksTable">
+                                <tr><td colspan="3">Loading marks...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="resultSummary" class="info-text" style="margin-top:16px;"></p>
+                </div>
+            </div>
+
+            <div>
+                <div class="panel">
+                    <h2>🔔 Academic Notifications</h2>
+                    <p class="subtitle">Latest college announcements</p>
+                    <div id="noticesContainer">
+                        <p class="empty-message">Loading notifications...</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>📌 Parent Information</h2>
+                    <p class="subtitle">Your child's academic overview</p>
+                    <p class="info-text">
+                        Student results and academic notifications are
+                        displayed using the college database.
+                        Attendance details will appear when the attendance
+                        module is connected.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>© 2026 ResultBook | Student Result Management System</footer>
+
+<script>
+
+const loading = document.getElementById("loadingMessage");
+const errorBox = document.getElementById("errorMessage");
+const dashboard = document.getElementById("dashboardContent");
+
+let allStudents = [];
+let selectedStudentId = null;
+let allNotices = [];
+
+function showError(message) {
+    loading.hidden = true;
+    errorBox.hidden = false;
+    errorBox.textContent = message;
+}
+
+async function loadParentDashboard() {
+    try {
+        const response = await fetch("php/parent_dashboard.php", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            showError(data.message || "Unable to load dashboard.");
+            return;
+        }
+
+        if (!Array.isArray(data.students) || data.students.length === 0) {
+            showError("No students found.");
+            return;
+        }
+
+        allStudents = data.students;
+        allNotices = data.notices || [];
+
+        loading.hidden = true;
+        dashboard.hidden = false;
+
+        renderStudentList();
+
+        // Automatically open the first student
+        selectStudent(allStudents[0].student_id);
+
+    } catch (error) {
+        console.error(error);
+        showError("Server error. Check XAMPP and PHP database connection.");
+    }
+}
+
+function renderStudentList() {
+    const list = document.getElementById("studentList");
+    list.replaceChildren();
+
+    allStudents.forEach(student => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "student-option";
+        button.dataset.studentId = student.student_id;
+
+        const name = document.createElement("strong");
+        name.textContent = student.name;
+
+        const details = document.createElement("span");
+        details.textContent =
+            "Roll No: " + student.roll_no +
+            " | " + student.course;
+
+        button.append(name, details);
+
+        button.addEventListener("click", () => {
+            selectStudent(student.student_id);
+        });
+
+        list.appendChild(button);
+    });
+}
+
+function selectStudent(studentId) {
+    const student = allStudents.find(
+        item => String(item.student_id) === String(studentId)
+    );
+
+    if (!student) return;
+
+    selectedStudentId = student.student_id;
+
+    document.querySelectorAll(".student-option").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.studentId === String(studentId)
+        );
+    });
+
+    renderStudentProfile(student);
+}
+
+function renderStudentProfile(student) {
+
+    document.getElementById("welcomeText").textContent =
+        "Welcome, Parent. Viewing " + student.name + "'s academic progress.";
+
+    document.getElementById("studentName").textContent = student.name;
+
+    document.getElementById("studentDetails").textContent =
+        "Roll Number: " + student.roll_no +
+        " | Course: " + student.course +
+        " | Semester: " + student.semester;
+
+    const photo = document.getElementById("studentPhoto");
+    const avatar = document.getElementById("studentAvatar");
+
+    photo.hidden = true;
+    avatar.hidden = false;
+    photo.removeAttribute("src");
+
+    if (student.photo) {
+        photo.onload = () => {
+            photo.hidden = false;
+            avatar.hidden = true;
+        };
+
+        photo.onerror = () => {
+            photo.hidden = true;
+            avatar.hidden = false;
+        };
+
+        photo.src = student.photo;
+    }
+
+    // Performance
+    if (student.percentage !== null && student.percentage !== undefined) {
+        document.getElementById("resultStat").textContent =
+            student.percentage + "%";
+
+        document.getElementById("resultSummary").textContent =
+            "Total Marks: " + student.total +
+            " / " + student.maximum +
+            " | Overall Status: " + student.status;
+    } else {
+        document.getElementById("resultStat").textContent = "Pending";
+        document.getElementById("resultSummary").textContent =
+            "No marks uploaded yet.";
+    }
+
+    // Attendance (will connect after backend integration)
+    document.getElementById("attendanceStat").textContent = "Not Available";
+    document.getElementById("attendanceNumber").textContent = "Not Available";
+    document.getElementById("attendanceFill").style.width = "0%";
+    document.getElementById("attendanceMessage").textContent =
+        "Attendance records are not available yet.";
+
+    // Subject-wise marks
+    const marksTable = document.getElementById("marksTable");
+    marksTable.replaceChildren();
+
+    if (!student.subjects || student.subjects.length === 0) {
+        const row = marksTable.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 3;
+        cell.textContent = "No marks uploaded yet.";
+    } else {
+        student.subjects.forEach(subject => {
+            const row = marksTable.insertRow();
+
+            row.insertCell().textContent = subject.subject_name;
+
+            row.insertCell().textContent =
+                subject.marks_obtained + "/" + subject.max_marks;
+
+            const cell = row.insertCell();
+            const badge = document.createElement("span");
+
+            badge.className =
+                subject.status === "Pass" ? "status" : "status fail";
+
+            badge.textContent = subject.status.toUpperCase();
+            cell.appendChild(badge);
+        });
+    }
+
+    // Common college notices
+    renderNotices();
+}
+
+function renderNotices() {
+    const container = document.getElementById("noticesContainer");
+    container.replaceChildren();
+
+    document.getElementById("noticeStat").textContent =
+        allNotices.length;
+
+    if (allNotices.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-message";
+        empty.textContent = "No academic notifications available.";
+        container.appendChild(empty);
+        return;
+    }
+
+    allNotices.forEach(notice => {
+        const item = document.createElement("div");
+        item.className = "notice";
+
+        const icon = document.createElement("div");
+        icon.className = "notice-icon";
+        icon.textContent = "📢";
+
+        const content = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = notice.title;
+
+        const category = document.createElement("p");
+        category.textContent =
+            (notice.category || "Academic Update") +
+            (notice.created_at ? " • " + notice.created_at : "");
+
+        const message = document.createElement("p");
+        message.textContent = notice.message;
+
+        content.append(title, category, message);
+        item.append(icon, content);
+        container.appendChild(item);
+    });
+}
+
+loadParentDashboard();
+
+</script>
+</body>
+</html>

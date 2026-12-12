@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResultBook | Student Result Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/chatbot.js" defer></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.11), transparent 36%),
+                radial-gradient(circle at 75% 85%, rgba(99, 102, 241, 0.13), transparent 42%),
+                #f3f1fb;
+            color: #1e1b4b;
+        }
+
+        body.dark {
+            background:
+                radial-gradient(circle at 20% 15%, rgba(124, 58, 237, 0.24), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(219, 39, 119, 0.15), transparent 40%),
+                #0f0c1d;
+            color: #f3e8ff;
+        }
+
+        /* TOP NAVBAR */
+        .portal-nav {
+            max-width: 1120px;
+            margin: 18px auto 0;
+            padding: 14px 24px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(139, 92, 246, 0.16);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 26px rgba(30, 27, 75, 0.06);
+        }
+
+        body.dark .portal-nav {
+            background: rgba(30, 25, 54, 0.84);
+            border-color: rgba(167, 139, 250, 0.22);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 18px;
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+        }
+
+        .nav-brand h2 {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .nav-brand span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            opacity: 0.7;
+            font-weight: 700;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* MAIN WRAPPER */
+        .portal-container {
+            max-width: 960px;
+            margin: 28px auto 50px;
+            padding: 0 18px;
+        }
+
+        /* SEARCH HERO CARD */
+        .search-hero-card {
+            background: linear-gradient(135deg, #241447 0%, #3b1d78 55%, #5b21b6 100%);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 36px 34px;
+            box-shadow: 0 18px 40px rgba(46, 16, 101, 0.24);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            text-align: center;
+        }
+
+        .search-hero-card .eyebrow {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            color: #e9d5ff;
+            margin-bottom: 12px;
+        }
+
+        .search-hero-card h1 {
+            margin: 0 0 8px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .search-hero-card p {
+            margin: 0 auto 24px;
+            max-width: 520px;
+            font-size: 14px;
+            color: #ede9fe;
+        }
+
+        .roll-search-form {
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .roll-search-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 18px;
+            border-radius: 13px;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.96);
+            color: #1e1b4b;
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .roll-search-form input:focus {
+            border-color: #c4b5fd;
+            box-shadow: 0 0 0 4px rgba(196, 181, 253, 0.28);
+        }
+
+        .roll-search-form button {
+            padding: 14px 26px;
+            border-radius: 13px;
+            border: none;
+            background: #ffffff;
+            color: #4c1d95;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .roll-search-form button:hover {
+            transform: translateY(-2px);
+            background: #f5f3ff;
+        }
+
+        .register-link-bar {
+            margin-top: 16px;
+            font-size: 13.5px;
+            color: #e9d5ff;
+        }
+
+        .register-link-bar a {
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .error-alert {
+            display: none;
+            max-width: 540px;
+            margin: 14px auto 0;
+            padding: 11px 16px;
+            border-radius: 11px;
+            background: rgba(244, 63, 94, 0.22);
+            border: 1px solid rgba(254, 205, 211, 0.5);
+            color: #ffe4e6;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        /* MARKSHEET RESULT CARD */
+        .marksheet-card {
+            display: none;
+            margin-top: 28px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid rgba(139, 92, 246, 0.16);
+            box-shadow: 0 16px 38px rgba(30, 27, 75, 0.08);
+            animation: slideUp 0.32s ease;
+        }
+
+        body.dark .marksheet-card {
+            background: #1a1630;
+            border-color: rgba(167, 139, 250, 0.22);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .college-header {
+            text-align: center;
+            padding-bottom: 18px;
+            border-bottom: 2px dashed rgba(139, 92, 246, 0.22);
+            margin-bottom: 22px;
+        }
+
+        .college-header h2 {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: #4c1d95;
+        }
+
+        body.dark .college-header h2 {
+            color: #ddd6fe;
+        }
+
+        .college-header p {
+            margin: 4px 0 0;
+            font-size: 12.5px;
+            opacity: 0.75;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .student-profile-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            background: #f8f7ff;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            padding: 18px 22px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+        }
+
+        body.dark .student-profile-strip {
+            background: #231e3d;
+        }
+
+        .student-bio {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .student-bio img {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 3px solid #8b5cf6;
+            background: #fff;
+            box-shadow: 0 6px 18px rgba(126, 34, 206, 0.22);
+        }
+
+        .student-bio h3 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .student-bio p {
+            margin: 0;
+            font-size: 13.5px;
+            opacity: 0.85;
+        }
+
+        .result-badge-pill {
+            padding: 10px 20px;
+            border-radius: 14px;
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-pass {
+            background: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #86efac;
+        }
+
+        .badge-fail {
+            background: #ffe4e6;
+            color: #9f1239;
+            border: 1.5px solid #fda4af;
+        }
+
+        /* SUMMARY KPIS */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .kpi-row { grid-template-columns: 1fr; }
+        }
+
+        .kpi-box {
+            padding: 15px 16px;
+            border-radius: 14px;
+            background: #faf9ff;
+            border: 1px solid rgba(139, 92, 246, 0.14);
+            text-align: center;
+        }
+
+        body.dark .kpi-box {
+            background: #231e3d;
+        }
+
+        .kpi-box span {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            opacity: 0.72;
+            margin-bottom: 4px;
+        }
+
+        .kpi-box strong {
+            font-size: 21px;
+            font-weight: 800;
+            color: #5b21b6;
+        }
+
+        body.dark .kpi-box strong {
+            color: #c4b5fd;
+        }
+
+        /* MARKS TABLE */
+        .marks-table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid rgba(139, 92, 246, 0.16);
+            margin-bottom: 22px;
+        }
+
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .marks-table th {
+            padding: 13px 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: #f3e8ff;
+            color: #5b21b6;
+        }
+
+        body.dark .marks-table th {
+            background: #2b234d;
+            color: #e9d5ff;
+        }
+
+        .marks-table td {
+            padding: 13px 16px;
+            font-size: 14px;
+            border-top: 1px solid rgba(139, 92, 246, 0.12);
+        }
+
+        .mark-num-green {
+            color: #15803d;
+            background: #dcfce7;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .mark-num-red {
+            color: #b91c1c;
+            background: #fee2e2;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* MOTIVATIONAL QUOTE BOX (SHOWN ON FAIL) */
+        .motivation-quote-box {
+            display: none;
+            margin: 20px 0;
+            padding: 20px 24px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
+            border-left: 5px solid #e11d48;
+            color: #881337;
+            font-size: 14.5px;
+            line-height: 1.65;
+            box-shadow: 0 8px 22px rgba(225, 29, 72, 0.09);
+        }
+
+        .motivation-quote-box strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: #9f1239;
+        }
+
+        body.dark .motivation-quote-box {
+            background: linear-gradient(135deg, #3b1224 0%, #3a2614 100%);
+            color: #ffe4e6;
+            border-left-color: #fb7185;
+        }
+
+        body.dark .motivation-quote-box strong {
+            color: #fda4af;
+        }
+
+        /* CONGRATS BOX (SHOWN ON PASS) */
+        .congrats-quote-box {
+            display: none;
+            margin: 20px 0;
+            padding: 18px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left: 5px solid #10b981;
+            color: #065f46;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        body.dark .congrats-quote-box {
+            background: linear-gradient(135deg, #102a22 0%, #163329 100%);
+            color: #d1fae5;
+            border-left-color: #34d399;
+        }
+
+        /* CHART BOX */
+        .student-chart-box {
+            padding: 18px;
+            border-radius: 16px;
+            background: #faf9ff;
+            border: 1px solid rgba(139, 92, 246, 0.14);
+            margin-bottom: 22px;
+        }
+
+        body.dark .student-chart-box {
+            background: #231e3d;
+        }
+
+        .marksheet-footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pdf-btn {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #6b21a8, #db2777);
+            color: white;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(147, 51, 234, 0.28);
+            transition: transform 0.2s;
+        }
+
+        .pdf-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* NOTICE BOARD CARD */
+        .notice-board-card {
+            margin-top: 28px;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 26px 30px;
+            border: 1px solid rgba(139, 92, 246, 0.16);
+            box-shadow: 0 12px 30px rgba(30, 27, 75, 0.06);
+        }
+
+        body.dark .notice-board-card {
+            background: rgba(26, 22, 48, 0.88);
+            border-color: rgba(167, 139, 250, 0.22);
+        }
+
+        .notice-board-card h2 {
+            margin: 0 0 14px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: #4c1d95;
+        }
+
+        body.dark .notice-board-card h2 {
+            color: #e9d5ff;
+        }
+
+        .notice-item-row {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .notice-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .portal-footer {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 13px;
+            opacity: 0.72;
+        }
+
+        @media print {
+            .portal-nav, .search-hero-card, .notice-board-card, .marksheet-footer-actions, #chatbot-widget {
+                display: none !important;
+            }
+            .marksheet-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                margin-top: 0 !important;
+            }
+        }
+
+/* STUDENT ACADEMIC SERVICES */
+
+.student-services-section {
+    margin-top: 28px;
+}
+
+.services-heading {
+    margin-bottom: 18px;
+}
+
+.services-heading > span {
+    color: #8b5cf6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.services-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    margin: 6px 0;
+    font-weight: 800;
+}
+
+.services-heading p {
+    font-size: 13.5px;
+    opacity: .72;
+    margin: 0;
+}
+
+.student-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.service-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 23px;
+    text-decoration: none;
+    color: #241447;
+    border-radius: 19px;
+    border: 1px solid rgba(139,92,246,.18);
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 10px 28px rgba(30,27,75,.06);
+    transition: .25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(91,33,182,.13);
+}
+
+.service-icon {
+    min-width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    border-radius: 15px;
+    background: #f3e8ff;
+}
+
+.service-tag {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+    color: #8b5cf6;
+}
+
+.service-content h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    margin: 7px 0;
+}
+
+.service-content p {
+    font-size: 12.5px;
+    line-height: 1.6;
+    opacity: .72;
+    margin: 0 0 15px;
+}
+
+.service-content strong {
+    color: #7c3aed;
+    font-size: 12.5px;
+}
+
+.service-content strong span {
+    margin-left: 4px;
+}
+
+.challenge-service .service-icon {
+    background: #e0e7ff;
+}
+
+body.dark .service-card {
+    background: #211b3a;
+    color: #f3e8ff;
+    border-color: rgba(167,139,250,.25);
+}
+
+body.dark .service-content p {
+    color: #ddd6fe;
+}
+
+@media(max-width:650px) {
+    .student-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 19px;
+    }
+}
+/* EXAMINATION INCIDENT SERVICE */
+
+.incident-service .service-icon {
+    background: #fff1f2;
+}
+
+.incident-service .service-tag {
+    color: #e11d48;
+}
+
+.incident-service .service-content strong {
+    color: #e11d48;
+}
+
+body.dark .incident-service .service-icon {
+    background: #4c1d35;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="portal-nav">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-brand-icon">R</div>
+            <div>
+                <h2>ResultBook</h2>
+                <span>STUDENT PORTAL</span>
+            </div>
+        </a>
+
+        <div class="nav-actions">
+            <a href="index.html" class="secondary-btn">🏠 Home</a>
+            <a href="student_register.html" class="primary-btn">＋ Register</a>
+            <button type="button" class="icon-btn" id="themeToggle" title="Toggle theme">☾</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="portal-container">
+
+        <!-- SEARCH BOX -->
+        <section class="search-hero-card">
+            <span class="eyebrow">ACADEMIC SESSION 2026–27</span>
+            <h1>Check Your Semester Result</h1>
+            <p>Enter your Roll Number below to view subject-wise marks and download your official PDF Marksheet.</p>
+
+            <form class="roll-search-form" id="resultForm">
+                <input type="text" id="rollNumber" placeholder="Enter your Roll Number (e.g. 111)" required>
+                <button type="submit">View Result →</button>
+            </form>
+
+            <div class="register-link-bar">
+                New Student? <a href="student_register.html">Register Now</a>
+            </div>
+
+            <div class="error-alert" id="searchError"></div>
+        </section>
+
+        <!-- MARKSHEET DISPLAY -->
+        <section class="marksheet-card" id="marksheetCard">
+            <div id="printableMarksheet">
+                <div class="college-header">
+                    <h2>🎓 RESULTBOOK ACADEMIC PORTAL</h2>
+                    <p>OFFICIAL STATEMENT OF MARKS • SESSION 2026–27</p>
+                </div>
+
+                <div class="student-profile-strip">
+                    <div class="student-bio">
+                        <img id="resPhoto" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Student Photo">
+                        <div>
+                            <h3 id="resName">Student Name</h3>
+                            <p id="resMeta">Roll No: -- • Course: --</p>
+                            <p id="resSemester" style="font-size:12.5px;margin-top:2px;"></p>
+                        </div>
+                    </div>
+                    <div class="result-badge-pill badge-pass" id="resStatusBadge">PASS</div>
+                </div>
+
+                <div class="kpi-row">
+                    <div class="kpi-box">
+                        <span>TOTAL MARKS</span>
+                        <strong id="resTotal">0 / 500</strong>
+                    </div>
+                    <div class="kpi-box">
+                        <span>PERCENTAGE</span>
+                        <strong id="resPercent">0.00%</strong>
+                    </div>
+                    <div class="kpi-box">
+                        <span>OVERALL RESULT</span>
+                        <strong id="resStatusText">-</strong>
+                    </div>
+                </div>
+
+                <div class="marks-table-wrap">
+                    <table class="marks-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks Obtained</th>
+                                <th>Maximum Marks</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resMarksBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- MOTIVATIONAL QUOTE BOX (Automatically shows when Result is FAIL) -->
+                <div class="motivation-quote-box" id="motivationQuoteBox">
+                    <strong id="motivationTitle">💡 Keep Going:</strong>
+                    “Failure is not the opposite of success; it is a part of success. Don't lose hope, your time will come.”
+                </div>
+
+                <!-- CONGRATULATIONS BOX (Automatically shows when Result is PASS) -->
+                <div class="congrats-quote-box" id="congratsQuoteBox">
+                    <strong id="congratsTitle">🎉 Congratulations!</strong>
+                    You have successfully passed your examination. Keep working hard and aiming higher!
+                </div>
+
+                <div class="student-chart-box">
+                    <h4 style="margin:0 0 12px;font-size:14.5px;">📊 Subject-Wise Marks Graph</h4>
+                    <div style="height:220px;">
+                        <canvas id="studentResultGraph"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marksheet-footer-actions">
+                <span style="font-size:12px;opacity:0.7;">Computer-generated provisional marksheet • ResultBook Portal</span>
+                <button type="button" class="pdf-btn" id="downloadPdfBtn">
+                    📄 Download Official PDF Marksheet
+                </button>
+            </div>
+        </section>
+
+        <!-- STUDENT ACADEMIC SERVICES -->
+        
+<!-- STUDENT ACADEMIC SERVICES -->
+<section class="student-services-section">
+
+    <div class="services-heading">
+        <span>STUDENT SERVICES</span>
+        <h2>Academic Support Center</h2>
+        <p>Need assistance with your examination results? Choose a service below.</p>
+    </div>
+
+    <div class="student-service-grid">
+
+        <!-- REVALUATION CARD -->
+        <a href="revaluation.html" class="service-card revaluation-service">
+            <div class="service-icon">📄</div>
+
+            <div class="service-content">
+                <span class="service-tag">MARKS RECHECKING</span>
+                <h3>Apply for Revaluation</h3>
+                <p>Request a rechecking of your subject-wise examination marks.</p>
+                <strong>Apply Now <span>→</span></strong>
+            </div>
+        </a>
+
+        <!-- CHALLENGE CARD -->
+        <a href="challenge.html" class="service-card challenge-service">
+            <div class="service-icon">⚖️</div>
+
+            <div class="service-content">
+                <span class="service-tag">QUESTION-WISE REVIEW</span>
+                <h3>Challenge Evaluation</h3>
+                <p>Raise an objection if a question has been incorrectly evaluated.</p>
+                <strong>Challenge Now <span>→</span></strong>
+            </div>
+        </a>
+
+        <!-- EXAMINATION INCIDENT MANAGEMENT -->
+        <a href="incident-management.html" class="service-card incident-service">
+            <div class="service-icon">⚠️</div>
+
+            <div class="service-content">
+                <span class="service-tag">EXAMINATION SUPPORT</span>
+                <h3>Examination Incident Management</h3>
+                <p>Report unfair means cases, attendance discrepancies, missing marks and other examination-related complaints.</p>
+                <strong>Report an Incident <span>→</span></strong>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+
+
+        <!-- CAMPUS NOTICE BOARD -->
+        <section class="notice-board-card">
+            <h2>📢 Notice Board & Exam Updates</h2>
+            <div id="studentNotices">Loading notices...</div>
+        </section>
+
+        <footer class="portal-footer">
+            © 2026 ResultBook | Student Result Management System
+        </footer>
+
+    </main>
+
+    <script>
+        const resultForm = document.getElementById("resultForm");
+        const searchError = document.getElementById("searchError");
+        const marksheetCard = document.getElementById("marksheetCard");
+        let studentSubjectChart = null;
+        let currentRollForPdf = "";
+
+        resultForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const rollNo = document.getElementById("rollNumber").value.trim();
+            searchError.style.display = "none";
+
+            try {
+                const formData = new FormData();
+                formData.append("roll_no", rollNo);
+
+                const response = await fetch("php/get_result.php", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    marksheetCard.style.display = "none";
+                    searchError.textContent = data.message || `No student record found for Roll Number "${rollNo}".`;
+                    searchError.style.display = "block";
+                    return;
+                }
+
+                currentRollForPdf = data.student.roll_no;
+
+                const photoSrc = data.student.photo
+                    ? data.student.photo
+                    : "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
+
+                document.getElementById("resPhoto").src = photoSrc;
+                document.getElementById("resName").textContent = data.student.name;
+                document.getElementById("resMeta").textContent = `Roll Number: ${data.student.roll_no} • Course: ${data.student.course}`;
+                document.getElementById("resSemester").textContent = `Semester: ${data.student.semester}`;
+
+                document.getElementById("resTotal").textContent = `${data.total} / ${data.maximum}`;
+                document.getElementById("resPercent").textContent = `${data.percentage}%`;
+
+                const isOverallPass = String(data.status).toLowerCase() === "pass";
+                const statusTextEl = document.getElementById("resStatusText");
+                statusTextEl.textContent = data.status.toUpperCase();
+                statusTextEl.style.color = isOverallPass ? "#16a34a" : "#dc2626";
+
+                const badge = document.getElementById("resStatusBadge");
+                badge.textContent = isOverallPass ? "✓ QUALIFIED (PASS)" : "✕ NEEDS IMPROVEMENT (FAIL)";
+                badge.className = "result-badge-pill " + (isOverallPass ? "badge-pass" : "badge-fail");
+
+                // Show Motivational Quote on Fail, Congrats on Pass
+                document.getElementById("motivationTitle").textContent = `💡 Keep Going, ${data.student.name}:`;
+                document.getElementById("congratsTitle").textContent = `🎉 Congratulations, ${data.student.name}!`;
+                document.getElementById("motivationQuoteBox").style.display = isOverallPass ? "none" : "block";
+                document.getElementById("congratsQuoteBox").style.display = isOverallPass ? "block" : "none";
+
+                let subjectsHTML = "";
+                data.subjects.forEach(subject => {
+                    const obtained = Number(subject.marks_obtained);
+                    const passMark = Number(subject.pass_marks ?? 35);
+                    const isFail = obtained < passMark || subject.status === "Fail";
+                    const numClass = isFail ? "mark-num-red" : "mark-num-green";
+                    const badgeColor = isFail ? "#dc2626" : "#16a34a";
+
+                    subjectsHTML += `
+                        <tr>
+                            <td><strong>${subject.subject_name}</strong></td>
+                            <td><span class="${numClass}">${obtained}</span></td>
+                            <td>${subject.max_marks}</td>
+                            <td style="color:${badgeColor};font-weight:bold;">${subject.status}</td>
+                        </tr>
+                    `;
+                });
+                document.getElementById("resMarksBody").innerHTML = subjectsHTML;
+
+                marksheetCard.style.display = "block";
+
+                if (Array.isArray(data.subjects) && data.subjects.length > 0 && typeof Chart !== "undefined") {
+                    const graphCtx = document.getElementById("studentResultGraph");
+                    if (studentSubjectChart) studentSubjectChart.destroy();
+                    studentSubjectChart = new Chart(graphCtx, {
+                        type: "bar",
+                        data: {
+                            labels: data.subjects.map(s => s.subject_name),
+                            datasets: [{
+                                label: "Marks Obtained",
+                                data: data.subjects.map(s => Number(s.marks_obtained)),
+                                backgroundColor: data.subjects.map(s => {
+                                    const m = Number(s.marks_obtained);
+                                    const p = Number(s.pass_marks ?? 35);
+                                    return (m < p || s.status === "Fail") ? "#ef4444" : "#16a34a";
+                                }),
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: { y: { beginAtZero: true, max: 100 } },
+                            plugins: { legend: { display: false } }
+                        }
+                    });
+                }
+
+            } catch (error) {
+                marksheetCard.style.display = "none";
+                searchError.textContent = "Something went wrong. Please try again.";
+                searchError.style.display = "block";
+                console.error(error);
+            }
+        });
+
+        document.getElementById("downloadPdfBtn").addEventListener("click", function() {
+            const element = document.getElementById("printableMarksheet");
+            const opt = {
+                margin: 0.4,
+                filename: `ResultBook_Marksheet_${currentRollForPdf || 'Student'}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        });
+
+        // Load Notices
+        async function loadStudentNotices() {
+            const container = document.getElementById("studentNotices");
+            try {
+                const res = await fetch("php/notices.php");
+                const data = await res.json();
+                if (data.success && data.notices.length > 0) {
+                    container.innerHTML = data.notices.map(n => `
+                        <div class="notice-item-row">
+                            <span style="background:#9333ea;color:#fff;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;">${n.category}</span>
+                            <strong style="margin-left:6px;">${n.title}</strong>
+                            <small style="float:right;opacity:0.7;">${n.date}</small>
+                            <p style="margin-top:6px;margin-bottom:0;font-size:13.5px;opacity:0.88;">${n.message}</p>
+                        </div>
+                    `).join("");
+                } else {
+                    container.innerHTML = "<p>No notices available.</p>";
+                }
+            } catch {
+                container.innerHTML = "<p>Unable to load notices.</p>";
+            }
+        }
+        loadStudentNotices();
+
+        // Day / Night Mode
+        const themeToggle = document.getElementById("themeToggle");
+        function loadTheme() {
+            const savedTheme = localStorage.getItem("resultbookTheme");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark");
+                themeToggle.textContent = "☀";
+            } else {
+                document.body.classList.remove("dark");
+                themeToggle.textContent = "☾";
+            }
+        }
+        themeToggle.addEventListener("click", function() {
+            document.body.classList.toggle("dark");
+            const isDark = document.body.classList.contains("dark");
+            localStorage.setItem("resultbookTheme", isDark ? "dark" : "light");
+            themeToggle.textContent = isDark ? "☀" : "☾";
+        });
+        loadTheme();
+    </script>
+
+</body>
+</html>

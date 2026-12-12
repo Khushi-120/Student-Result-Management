@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | ResultBook</title>
+    <link rel="stylesheet" href="css/student_register.css">
+    <script src="js/chatbot.js" defer></script>
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">🎓 ResultBook</div>
+
+            <nav>
+                <a href="index.html">⌂ Home</a>
+                <a href="student.html">📊 View Result</a>
+                <a href="student_register.html" class="active">＋ Register</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Student Portal</p>
+                <small>© 2026 ResultBook</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Student Registration</h1>
+                    <p>Create your student profile with photo</p>
+                </div>
+
+                <button type="button" id="themeToggle" class="theme-toggle">☾</button>
+            </header>
+
+            <section class="welcome-section">
+                <h2>🎓 Welcome to ResultBook</h2>
+                <p>Register your details and upload your profile photo for your official marksheet.</p>
+            </section>
+
+            <section class="register-card">
+
+                <h2>Student Registration Form</h2>
+                <p>Enter your details carefully.</p>
+
+                <!-- Same-Page Success / Error Banner -->
+                <div id="registerAlert" class="register-alert" style="display:none;"></div>
+
+                <form id="studentRegisterForm" enctype="multipart/form-data">
+
+                    <!-- Photo Upload + Live Preview -->
+                    <div class="photo-upload-box">
+                        <img id="photoPreview" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Preview">
+                        <div>
+                            <label for="photo" style="margin-bottom:4px;">Profile Photo (Optional)</label>
+                            <small style="display:block;color:#7e6b91;margin-bottom:8px;">JPG, PNG or WEBP (Shown on Marksheet)</small>
+                            <input type="file" id="photo" name="photo" accept="image/*" style="margin-bottom:0;padding:8px;">
+                        </div>
+                    </div>
+
+                    <label for="name">Student Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+                    <label for="roll_no">Roll Number *</label>
+                    <input type="text" id="roll_no" name="roll_no" placeholder="Enter your roll number" required>
+
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                    <label for="course">Course *</label>
+                    <input type="text" id="course" name="course" placeholder="e.g. B.Tech CSE" required>
+
+                    <label for="semester">Semester *</label>
+                    <select id="semester" name="semester" required>
+                        <option value="">Select Semester</option>
+                        <option value="1st Semester">1st Semester</option>
+                        <option value="2nd Semester">2nd Semester</option>
+                        <option value="3rd Semester">3rd Semester</option>
+                        <option value="4th Semester">4th Semester</option>
+                        <option value="5th Semester">5th Semester</option>
+                        <option value="6th Semester">6th Semester</option>
+                        <option value="7th Semester">7th Semester</option>
+                        <option value="8th Semester">8th Semester</option>
+                    </select>
+
+                    <button type="submit" id="regSubmitBtn">Register Now →</button>
+
+                </form>
+
+                <a href="student.html" class="back-link">← Back to Student Portal</a>
+
+            </section>
+
+            <footer>
+                © 2026 ResultBook | Student Result Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script>
+        // Live Photo Preview
+        const photoInput = document.getElementById("photo");
+        const photoPreview = document.getElementById("photoPreview");
+        const defaultAvatar = "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
+
+        photoInput.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                photoPreview.src = URL.createObjectURL(file);
+            } else {
+                photoPreview.src = defaultAvatar;
+            }
+        });
+
+        // Same-Page AJAX Registration (No Redirect, No Refresh)
+        const regForm = document.getElementById("studentRegisterForm");
+        const alertBox = document.getElementById("registerAlert");
+        const submitBtn = document.getElementById("regSubmitBtn");
+
+        regForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Registering...";
+
+            try {
+                const formData = new FormData(regForm);
+                const response = await fetch("php/register_student.php", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                alertBox.style.display = "block";
+                if (data.success) {
+                    alertBox.className = "register-alert success";
+                    alertBox.innerHTML = `
+                        <div style="font-size:20px;margin-bottom:4px;">✅ ${data.message}</div>
+                        <small>Your profile has been saved. You can check your result once your teacher enters your marks.</small>
+                    `;
+                    regForm.reset();
+                    photoPreview.src = defaultAvatar;
+                } else {
+                    alertBox.className = "register-alert error";
+                    alertBox.innerHTML = `⚠️ ${data.message}`;
+                }
+
+                alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+            } catch (err) {
+                alertBox.style.display = "block";
+                alertBox.className = "register-alert error";
+                alertBox.textContent = "Server error. Make sure XAMPP Apache & MySQL are running.";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Register Now →";
+            }
+        });
+
+        // Day / Night Mode
+        const themeToggle = document.getElementById("themeToggle");
+        function loadTheme() {
+            const savedTheme = localStorage.getItem("resultbookTheme");
+            if (savedTheme === "dark") {
+                document.body.classList.add("dark");
+                themeToggle.textContent = "☀";
+            } else {
+                document.body.classList.remove("dark");
+                themeToggle.textContent = "☾";
+            }
+        }
+        themeToggle.addEventListener("click", function () {
+            document.body.classList.toggle("dark");
+            const isDark = document.body.classList.contains("dark");
+            localStorage.setItem("resultbookTheme", isDark ? "dark" : "light");
+            themeToggle.textContent = isDark ? "☀" : "☾";
+        });
+        loadTheme();
+    </script>
+
+</body>
+</html>

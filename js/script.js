@@ -2,7 +2,6 @@
    RESULTBOOK - JAVASCRIPT
 ================================== */
 
-// Get HTML elements
 const studentForm = document.getElementById("studentForm");
 const studentTableBody = document.getElementById("studentTableBody");
 
@@ -10,96 +9,28 @@ const searchInput = document.getElementById("searchInput");
 const filterClass = document.getElementById("filterClass");
 const filterStatus = document.getElementById("filterStatus");
 
-let students = JSON.parse(localStorage.getItem("resultbookStudents")) || [];
+const adminPhotoInput = document.getElementById("adminPhoto");
+const adminPhotoPreview = document.getElementById("adminPhotoPreview");
+const defaultAdminAvatar = "https://cdn-icons-png.flaticon.com/512/3135/3135715.png";
 
+let students = [];
 
-// SAMPLE STUDENT DATA
-
-const demoStudents = [
-    {
-        id: 1,
-        name: "Aarav Sharma",
-        roll: "101",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "aarav@example.com",
-        marks: [92, 88, 95, 89, 94]
-    },
-    {
-        id: 2,
-        name: "Ananya Verma",
-        roll: "102",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "ananya@example.com",
-        marks: [85, 91, 88, 82, 90]
-    },
-    {
-        id: 3,
-        name: "Rohan Patel",
-        roll: "103",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "rohan@example.com",
-        marks: [45, 52, 48, 55, 50]
-    },
-    {
-        id: 4,
-        name: "Priya Singh",
-        roll: "104",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "priya@example.com",
-        marks: [96, 94, 98, 92, 97]
-    },
-    {
-        id: 5,
-        name: "Kabir Jain",
-        roll: "105",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "kabir@example.com",
-        marks: [72, 75, 68, 80, 77]
-    },
-    {
-        id: 6,
-        name: "Meera Gupta",
-        roll: "106",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "meera@example.com",
-        marks: [88, 90, 85, 91, 87]
-    },
-    {
-        id: 7,
-        name: "Arjun Mehta",
-        roll: "107",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "arjun@example.com",
-        marks: [38, 42, 35, 48, 40]
-    },
-    {
-        id: 8,
-        name: "Ishita Rao",
-        roll: "108",
-        studentClass: "B.Tech CSE - 3rd Year",
-        email: "ishita@example.com",
-        marks: [81, 86, 84, 88, 90]
-    }
-];
-
-
-// INITIALIZE SAMPLE DATA
-
-if (students.length === 0) {
-    students = demoStudents;
-    saveData();
+if (adminPhotoInput && adminPhotoPreview) {
+    adminPhotoInput.addEventListener("change", function () {
+        const file = this.files[0];
+        adminPhotoPreview.src = file ? URL.createObjectURL(file) : defaultAdminAvatar;
+    });
 }
 
-
-// CALCULATE RESULT
-
 function calculateResult(student) {
-
     const total = student.marks.reduce((sum, mark) => sum + mark, 0);
 
-    const percentage = total / student.marks.length;
+    const percentage = student.marks.length > 0
+        ? total / student.marks.length
+        : 0;
 
-    const passed = student.marks.every(mark => mark >= 35);
+    const passed = student.marks.length > 0 &&
+        student.marks.every(mark => mark >= 35);
 
     let grade;
 
@@ -127,31 +58,12 @@ function calculateResult(student) {
     };
 }
 
-
-// SAVE DATA TO LOCAL STORAGE
-
-function saveData() {
-
-    localStorage.setItem(
-        "resultbookStudents",
-        JSON.stringify(students)
-    );
-
-}
-
-
-// RENDER STUDENT TABLE
-
 function renderStudents() {
-
     const searchValue = searchInput.value.toLowerCase();
-
     const selectedClass = filterClass.value;
-
     const selectedStatus = filterStatus.value;
 
     let filteredStudents = students.filter(student => {
-
         const result = calculateResult(student);
 
         const matchesSearch =
@@ -167,15 +79,11 @@ function renderStudents() {
             result.status === selectedStatus;
 
         return matchesSearch && matchesClass && matchesStatus;
-
     });
-
 
     studentTableBody.innerHTML = "";
 
-
     if (filteredStudents.length === 0) {
-
         studentTableBody.innerHTML = `
             <tr>
                 <td colspan="8" class="empty-row">
@@ -183,20 +91,24 @@ function renderStudents() {
                 </td>
             </tr>
         `;
-
     }
 
-
     filteredStudents.forEach(student => {
-
         const result = calculateResult(student);
-
         const row = document.createElement("tr");
+        const photoThumb = student.photo
+            ? `<img src="${escapeHTML(student.photo)}" alt="${escapeHTML(student.name)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;">`
+            : "";
 
         row.innerHTML = `
             <td>
-                <span class="student-name">${escapeHTML(student.name)}</span>
-                <span class="student-email">${escapeHTML(student.email || "No email")}</span>
+                <div style="display:flex;align-items:center;">
+                    ${photoThumb}
+                    <div>
+                        <span class="student-name">${escapeHTML(student.name)}</span>
+                        <span class="student-email">${escapeHTML(student.email || "No email")}</span>
+                    </div>
+                </div>
             </td>
 
             <td>${escapeHTML(student.roll)}</td>
@@ -227,35 +139,23 @@ function renderStudents() {
         `;
 
         studentTableBody.appendChild(row);
-
     });
-
 
     document.getElementById("recordCount").textContent =
         `Showing ${filteredStudents.length} of ${students.length} records`;
-
 }
 
-
-// ESCAPE USER INPUT BEFORE DISPLAYING IT
-
 function escapeHTML(value) {
-
     return String(value ?? "").replace(/[&<>"']/g, character => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
-        "'": "&#39;"
+        "'": "&#039;"
     })[character]);
-
 }
 
-
-// UPDATE DASHBOARD
-
 function updateDashboard() {
-
     const totalStudents = students.length;
 
     let passed = 0;
@@ -266,9 +166,7 @@ function updateDashboard() {
     let highestPercentage = -1;
 
     students.forEach(student => {
-
         const result = calculateResult(student);
-
         totalPercentage += Number(result.percentage);
 
         if (result.status === "Pass") {
@@ -278,18 +176,13 @@ function updateDashboard() {
         }
 
         if (Number(result.percentage) > highestPercentage) {
-
             highestPercentage = Number(result.percentage);
-
             topper = {
                 ...student,
                 result
             };
-
         }
-
     });
-
 
     const average = totalStudents > 0
         ? (totalPercentage / totalStudents).toFixed(1)
@@ -299,43 +192,27 @@ function updateDashboard() {
         ? ((passed / totalStudents) * 100).toFixed(1)
         : 0;
 
-
     document.getElementById("totalStudents").textContent = totalStudents;
-
     document.getElementById("passedStudents").textContent = passed;
-
     document.getElementById("failedStudents").textContent = failed;
-
     document.getElementById("averageMarks").textContent = average + "%";
-
     document.getElementById("passRate").textContent = passRate + "%";
 
-
     if (topper) {
-
         document.getElementById("topperName").textContent = topper.name;
-
         document.getElementById("topperDetails").textContent =
             `Roll No. ${topper.roll} · ${topper.studentClass}`;
-
         document.getElementById("topperPercentage").textContent =
             topper.result.percentage + "%";
-
     } else {
-
         document.getElementById("topperName").textContent = "Not available";
-
         document.getElementById("topperDetails").textContent =
             "Add student results to see topper";
-
         document.getElementById("topperPercentage").textContent = "--";
-
     }
-
 }
 
 function validateStudentInputs() {
-
     const name = document.getElementById("name").value.trim();
     const roll = document.getElementById("roll").value.trim();
 
@@ -347,21 +224,17 @@ function validateStudentInputs() {
         "subject5"
     ];
 
-    // Validate student name
     if (!/^[A-Za-z][A-Za-z .'-]*$/.test(name)) {
         alert("Please enter a valid student name. Numbers are not allowed.");
         return false;
     }
 
-    // Validate roll number
     if (!/^[0-9]+$/.test(roll)) {
         alert("Roll number must contain digits only.");
         return false;
     }
 
-    // Validate subject marks
     for (let i = 0; i < marks.length; i++) {
-
         const value = document.getElementById(marks[i]).value;
         const mark = Number(value);
 
@@ -374,28 +247,17 @@ function validateStudentInputs() {
     return true;
 }
 
-
-
-// ADD OR UPDATE STUDENT
-
-studentForm.addEventListener("submit", function(event) {
-
+studentForm.addEventListener("submit", async function(event) {
     event.preventDefault();
-        if (!validateStudentInputs()) {
+
+    if (!validateStudentInputs()) {
         return;
     }
 
-
-    const id = document.getElementById("editId").value;
-
     const name = document.getElementById("name").value.trim();
-
     const roll = document.getElementById("roll").value.trim();
-
     const studentClass = document.getElementById("studentClass").value;
-
     const email = document.getElementById("email").value.trim();
-
 
     const marks = [
         Number(document.getElementById("subject1").value),
@@ -405,212 +267,153 @@ studentForm.addEventListener("submit", function(event) {
         Number(document.getElementById("subject5").value)
     ];
 
-
-    // Validate marks
-
-    if (marks.some(mark => !Number.isFinite(mark) || mark < 0 || mark > 100)) {
-
-        alert("Please enter valid marks between 0 and 100.");
-
-        return;
-
-    }
-
-
-    // Check duplicate roll number
+    const editId = document.getElementById("editId").value;
 
     const duplicate = students.find(student =>
         student.roll.toLowerCase() === roll.toLowerCase() &&
-        String(student.id) !== id
+        String(student.id) !== String(editId)
     );
 
-
     if (duplicate) {
-
         alert("This roll number already exists!");
-
         return;
-
     }
 
+    const formData = new FormData();
+    formData.append("student_id", editId ? Number(editId) : 0);
+    formData.append("name", name);
+    formData.append("roll", roll);
+    formData.append("studentClass", studentClass);
+    formData.append("email", email);
+    formData.append("marks", JSON.stringify(marks));
 
-    const studentData = {
-        id: id ? Number(id) : Date.now(),
-        name,
-        roll,
-        studentClass,
-        email,
-        marks
-    };
-
-
-    if (id) {
-
-        const index = students.findIndex(student => student.id === Number(id));
-
-        students[index] = studentData;
-
-        alert("Student record updated successfully!");
-
-    } else {
-
-        students.push(studentData);
-
-        alert("Student registered successfully!");
-
+    if (adminPhotoInput && adminPhotoInput.files[0]) {
+        formData.append("photo", adminPhotoInput.files[0]);
     }
 
+    try {
+        const response = await fetch("php/save_student.php", {
+            method: "POST",
+            body: formData
+        });
 
-    saveData();
+        const data = await response.json();
 
-    studentForm.reset();
+        if (!data.success) {
+            throw new Error(data.message);
+        }
 
-    document.getElementById("editId").value = "";
+        alert(editId ? "Student updated successfully!" : "Student registered successfully!");
 
-    document.getElementById("submitText").textContent = "Save Student →";
+        studentForm.reset();
+        if (adminPhotoPreview) adminPhotoPreview.src = defaultAdminAvatar;
+        document.getElementById("editId").value = "";
+        document.getElementById("submitText").textContent = "Save Student →";
 
-    renderAll();
+        await loadStudents();
 
-    document.getElementById("students").scrollIntoView({
-        behavior: "smooth"
-    });
-
+        document.getElementById("students").scrollIntoView({
+            behavior: "smooth"
+        });
+    } catch (error) {
+        console.error(error);
+        alert("Error: " + error.message);
+    }
 });
 
-
-// EDIT STUDENT
-
 function editStudent(id) {
-
     const student = students.find(student => student.id === id);
-
     if (!student) return;
 
-
     document.getElementById("editId").value = student.id;
-
     document.getElementById("name").value = student.name;
-
     document.getElementById("roll").value = student.roll;
-
     document.getElementById("studentClass").value = student.studentClass;
-
     document.getElementById("email").value = student.email || "";
 
+    if (adminPhotoPreview) {
+        adminPhotoPreview.src = student.photo ? student.photo : defaultAdminAvatar;
+    }
 
-    document.getElementById("subject1").value = student.marks[0];
-
-    document.getElementById("subject2").value = student.marks[1];
-
-    document.getElementById("subject3").value = student.marks[2];
-
-    document.getElementById("subject4").value = student.marks[3];
-
-    document.getElementById("subject5").value = student.marks[4];
-
+    document.getElementById("subject1").value = student.marks[0] ?? "";
+    document.getElementById("subject2").value = student.marks[1] ?? "";
+    document.getElementById("subject3").value = student.marks[2] ?? "";
+    document.getElementById("subject4").value = student.marks[3] ?? "";
+    document.getElementById("subject5").value = student.marks[4] ?? "";
 
     document.getElementById("submitText").textContent = "Update Student →";
-
 
     document.getElementById("registration").scrollIntoView({
         behavior: "smooth"
     });
-
 }
 
-
-// DELETE STUDENT
-
-function deleteStudent(id) {
-
+async function deleteStudent(id) {
     const confirmDelete = confirm(
         "Are you sure you want to delete this student record?"
     );
-
     if (!confirmDelete) return;
 
+    try {
+        const response = await fetch("php/delete_student.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                student_id: id
+            })
+        });
 
-    students = students.filter(student => student.id !== id);
+        const data = await response.json();
 
-    saveData();
+        if (!data.success) {
+            throw new Error(data.message);
+        }
 
-    renderAll();
-
-    alert("Student record deleted successfully!");
-
+        alert("Student deleted successfully!");
+        await loadStudents();
+    } catch (error) {
+        console.error(error);
+        alert("Delete failed: " + error.message);
+    }
 }
-
-
-// SEARCH AND FILTER
 
 searchInput.addEventListener("input", renderStudents);
-
 filterClass.addEventListener("change", renderStudents);
-
 filterStatus.addEventListener("change", renderStudents);
 
-
-// RESET FORM
-
 document.getElementById("resetBtn").addEventListener("click", function() {
-
     document.getElementById("editId").value = "";
-
     document.getElementById("submitText").textContent = "Save Student →";
-
+    if (adminPhotoPreview) adminPhotoPreview.src = defaultAdminAvatar;
 });
-
-
-// DARK MODE
 
 document.getElementById("themeToggle").addEventListener("click", function() {
-
     document.body.classList.toggle("dark");
-
     const isDark = document.body.classList.contains("dark");
-
     this.textContent = isDark ? "☀" : "☾";
-
     localStorage.setItem("resultbookTheme", isDark ? "dark" : "light");
-
 });
 
-
-// LOAD SAVED THEME
-
 if (localStorage.getItem("resultbookTheme") === "dark") {
-
     document.body.classList.add("dark");
-
     document.getElementById("themeToggle").textContent = "☀";
-
 }
 
-
-// RESULT SUMMARY
-
 function renderResultSummary() {
-
     const resultSummary = document.getElementById("resultSummary");
 
     if (students.length === 0) {
-
         resultSummary.innerHTML = "<p>No student results available yet.</p>";
-
         return;
-
     }
 
-
     const sortedStudents = [...students].sort((a, b) => {
-
         return calculateResult(b).total - calculateResult(a).total;
-
     });
 
-
     resultSummary.innerHTML = sortedStudents.map((student, index) => {
-
         const result = calculateResult(student);
 
         return `
@@ -626,25 +429,129 @@ function renderResultSummary() {
                 </div>
             </div>
         `;
-
     }).join("");
-
 }
-
-
-// REFRESH ALL COMPONENTS
 
 function renderAll() {
-
     renderStudents();
-
     updateDashboard();
-
     renderResultSummary();
-
 }
 
+async function loadStudents() {
+    try {
+        const response = await fetch("php/get_students.php");
+        const data = await response.json();
 
-// INITIAL LOAD
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load students");
+        }
 
-renderAll();
+        students = data.students;
+        renderAll();
+    } catch (error) {
+        console.error("Database Error:", error);
+        alert("Unable to connect to database. Please check XAMPP.");
+    }
+}
+
+loadStudents();
+
+async function loadAdminAnalytics() {
+    const subCanvas = document.getElementById("adminSubjectChart");
+    const passCanvas = document.getElementById("adminPassChart");
+    if (!subCanvas || !passCanvas) return;
+
+    try {
+        const res = await fetch("php/analytics.php");
+        const data = await res.json();
+        if (!data.success) return;
+
+        new Chart(subCanvas, {
+            type: "bar",
+            data: {
+                labels: data.subjects.map(s => s.subject),
+                datasets: [{
+                    label: "Average Score",
+                    data: data.subjects.map(s => s.avg),
+                    backgroundColor: ["#7e22ce", "#9333ea", "#a855f7", "#db2777", "#ec4899"],
+                    borderRadius: 8
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+        });
+
+        new Chart(passCanvas, {
+            type: "doughnut",
+            data: {
+                labels: ["Passed", "Failed"],
+                datasets: [{
+                    data: [data.passed, data.failed],
+                    backgroundColor: ["#20a779", "#e35d6a"]
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+async function loadAdminNotices() {
+    const list = document.getElementById("adminNoticeList");
+    if (!list) return;
+    try {
+        const res = await fetch("php/notices.php");
+        const data = await res.json();
+        if (data.success && data.notices.length > 0) {
+            list.innerHTML = data.notices.map(n => `
+                <div class="result-item">
+                    <div>
+                        <strong>[${escapeHTML(n.category)}] ${escapeHTML(n.title)}</strong>
+                        <p>${escapeHTML(n.message)} · <small>${escapeHTML(n.date)}</small></p>
+                    </div>
+                    <button class="action-btn delete-btn" onclick="deleteNotice(${n.notice_id})" title="Delete Notice">✕</button>
+                </div>
+            `).join("");
+        } else {
+            list.innerHTML = "<p>No notices published yet.</p>";
+        }
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+const noticeForm = document.getElementById("noticeForm");
+if (noticeForm) {
+    noticeForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const title = document.getElementById("noticeTitle").value.trim();
+        const category = document.getElementById("noticeCategory").value;
+        const message = document.getElementById("noticeMessage").value.trim();
+
+        const res = await fetch("php/notices.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "create", title, category, message })
+        });
+        const data = await res.json();
+        if (data.success) {
+            noticeForm.reset();
+            loadAdminNotices();
+        } else {
+            alert(data.message);
+        }
+    });
+}
+
+async function deleteNotice(id) {
+    await fetch("php/notices.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "delete", notice_id: id })
+    });
+    loadAdminNotices();
+}
+
+loadAdminAnalytics();
+loadAdminNotices();

@@ -1,0 +1,98 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResultBook | Marks Challenge</title>
+    <link rel="stylesheet" href="css/student-requests.css">
+</head>
+<body>
+
+<div class="request-container">
+
+    <a href="student.html" class="back-link">← Back to Student Portal</a>
+
+    <div class="request-card challenge-card">
+        <div class="request-icon">⚖️</div>
+
+        <h1>Challenge Evaluation</h1>
+        <p class="subtitle">
+            Challenge the evaluation of a particular question.
+        </p>
+
+        <form id="challengeForm">
+
+            <label>Student Name</label>
+            <input type="text" name="student_name"
+                   placeholder="Enter full name" required>
+
+            <label>Enrollment / Roll Number</label>
+            <input type="text" name="roll_no"
+                   placeholder="Enter roll number" required>
+
+            <label>Semester</label>
+            <select name="semester" required>
+                <option value="">Select Semester</option>
+                <option>1</option><option>2</option>
+                <option>3</option><option>4</option>
+                <option>5</option><option>6</option>
+                <option>7</option><option>8</option>
+            </select>
+
+            <label>Subject</label>
+            <input type="text" name="subject"
+                   placeholder="Subject name" required>
+
+            <label>Subject Code</label>
+            <input type="text" name="subject_code"
+                   placeholder="Subject code" required>
+
+            <label>Question Number</label>
+            <input type="text" name="question_no"
+                   placeholder="Example: Q3 (b)" required>
+
+            <label>Marks Awarded</label>
+            <input type="number" name="awarded_marks"
+                   min="0" placeholder="Marks received" required>
+
+            <label>Expected Marks</label>
+            <input type="number" name="expected_marks"
+                   min="0" placeholder="Marks you believe you deserve" required>
+
+            <label>Challenge Category</label>
+            <select name="challenge_type" required>
+                <option value="">Select Category</option>
+                <option>Incorrect Evaluation</option>
+                <option>Question Not Evaluated</option>
+                <option>Incorrect Total Calculation</option>
+                <option>Answer Marks Not Awarded</option>
+                <option>Other</option>
+            </select>
+
+            <label>Explanation / Justification</label>
+            <textarea name="reason"
+                placeholder="Explain why you are challenging this question..."
+                required></textarea>
+
+            <label>Evidence (Optional)</label>
+            <input type="text" name="evidence"
+                   placeholder="Evidence/reference description">
+
+            <label class="consent">
+                <input type="checkbox" required>
+                I confirm that my challenge is genuine.
+            </label>
+
+            <button type="submit">Submit Challenge</button>
+
+            <p id="challengeMessage"></p>
+
+        </form>
+    </div>
+</div>
+
+<script src="js/student-requests.js"></script>
+</body>
+</html>
+```

@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Login | ResultBook</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #17132f, #30205c, #6842a5);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: #fff;
+            border-radius: 22px;
+            padding: 38px;
+            box-shadow: 0 25px 70px rgba(0,0,0,.25);
+        }
+
+        .logo {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 16px;
+            border-radius: 17px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6d45c2, #9b70ed);
+        }
+
+        h1 {
+            text-align: center;
+            color: #21183d;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777187;
+            margin: 9px 0 30px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #302747;
+            margin: 18px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ded9e9;
+            border-radius: 11px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #8056d6;
+            box-shadow: 0 0 0 3px rgba(128,86,214,.12);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #6842b4, #9068dc);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        #message {
+            display: none;
+            margin-top: 17px;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            margin-top: 23px;
+            text-align: center;
+            color: #7652bd;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #aaa3b7;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">R</div>
+
+        <h1>Parent Login</h1>
+        <p class="subtitle">
+            Welcome to ResultBook Parent Portal
+        </p>
+
+        <form id="parentLoginForm">
+
+            <label for="parent_email">Email Address</label>
+            <input
+                type="email"
+                id="parent_email"
+                name="parent_email"
+                placeholder="Enter your registered email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" id="loginBtn">
+                Login to Parent Portal
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+        <a href="index.html" class="back">
+            ← Back to Home
+        </a>
+
+        <p class="footer">
+            © 2026 ResultBook | Academic Portal
+        </p>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("parentLoginForm");
+        const message = document.getElementById("message");
+        const loginBtn = document.getElementById("loginBtn");
+
+        form.addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = "Please wait...";
+
+            message.style.display = "none";
+
+            try {
+                const response = await fetch("php/parent_login.php", {
+                    method: "POST",
+                    body: new FormData(form),
+                    credentials: "same-origin"
+                });
+
+                const data = await response.json();
+
+                message.style.display = "block";
+                message.textContent = data.message;
+
+                if (data.success) {
+                    message.style.background = "#e6f8ed";
+                    message.style.color = "#187542";
+
+                    setTimeout(() => {
+                        window.location.href = "parent-portal.html";
+                    }, 800);
+
+                } else {
+                    message.style.background = "#fdeaea";
+                    message.style.color = "#b42318";
+                }
+
+            } catch (error) {
+                message.style.display = "block";
+                message.style.background = "#fdeaea";
+                message.style.color = "#b42318";
+                message.textContent = "Server error. Please try again.";
+            }
+
+            loginBtn.disabled = false;
+            loginBtn.textContent = "Login to Parent Portal";
+        });
+    </script>
+
+</body>
+</html>

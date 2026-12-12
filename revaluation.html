@@ -1,0 +1,83 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResultBook | Revaluation Request</title>
+    <link rel="stylesheet" href="css/student-requests.css">
+</head>
+<body>
+
+<div class="request-container">
+
+    <a href="student.html" class="back-link">← Back to Student Portal</a>
+
+    <div class="request-card">
+        <div class="request-icon">📄</div>
+
+        <h1>Revaluation Application</h1>
+        <p class="subtitle">
+            Apply for rechecking of your examination marks.
+        </p>
+
+        <form id="revaluationForm">
+
+            <label>Student Name</label>
+            <input type="text" name="student_name"
+                   placeholder="Enter your full name" required>
+
+            <label>Enrollment / Roll Number</label>
+            <input type="text" name="roll_no"
+                   placeholder="Enter roll number" required>
+
+            <label>Semester</label>
+            <select name="semester" required>
+                <option value="">Select Semester</option>
+                <option>1</option><option>2</option>
+                <option>3</option><option>4</option>
+                <option>5</option><option>6</option>
+                <option>7</option><option>8</option>
+            </select>
+
+            <label>Examination</label>
+            <select name="exam_type" required>
+                <option value="">Select Examination</option>
+                <option>Mid Semester</option>
+                <option>End Semester</option>
+                <option>Supplementary</option>
+            </select>
+
+            <label>Subject</label>
+            <input type="text" name="subject"
+                   placeholder="Enter subject name" required>
+
+            <label>Subject Code</label>
+            <input type="text" name="subject_code"
+                   placeholder="Enter subject code" required>
+
+            <label>Current Marks</label>
+            <input type="number" name="current_marks"
+                   min="0" placeholder="Marks received" required>
+
+            <label>Reason for Revaluation</label>
+            <textarea name="reason"
+                placeholder="Explain why you want your answer sheet rechecked..."
+                required></textarea>
+
+            <label class="consent">
+                <input type="checkbox" required>
+                I confirm that the information provided is correct.
+            </label>
+
+            <button type="submit">Submit Revaluation Request</button>
+
+            <p id="revaluationMessage"></p>
+
+        </form>
+    </div>
+</div>
+
+<script src="js/student-requests.js"></script>
+</body>
+</html>

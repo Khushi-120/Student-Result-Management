@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResultBook | Examination Incident Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #100b20, #211438, #321536);
+    color: #fff;
+    min-height: 100vh;
+    padding: 30px 16px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand span {
+    color: #c084fc;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: #e9d5ff;
+    border: 1px solid #60427f;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.hero {
+    margin-bottom: 25px;
+}
+
+.hero-label {
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(25px, 4vw, 35px);
+    margin: 10px 0;
+}
+
+.hero p {
+    color: #c4b5d8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.info-banner {
+    background: rgba(139, 92, 246, .13);
+    border: 1px solid rgba(167, 139, 250, .3);
+    padding: 16px;
+    border-radius: 13px;
+    color: #ddd6fe;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: rgba(35, 27, 59, .95);
+    border: 1px solid rgba(167, 139, 250, .2);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.panel-subtitle {
+    color: #b8a9cc;
+    font-size: 12px;
+    margin-bottom: 23px;
+    line-height: 1.6;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #e9ddfa;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #51416e;
+    background: #19132b;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167,139,250,.12);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #9284a8;
+}
+
+select option {
+    background: #19132b;
+}
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.file-box {
+    border: 1px dashed #8065a5;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    background: rgba(139,92,246,.06);
+}
+
+.file-box p {
+    color: #b8a9cc;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.file-box input {
+    border: none;
+    background: transparent;
+    padding: 5px;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 11px;
+    background: linear-gradient(90deg, #9333ea, #7c3aed);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124,58,237,.3);
+}
+
+.side-card {
+    margin-bottom: 18px;
+}
+
+.incident-type {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.incident-type:last-child {
+    border: none;
+}
+
+.type-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(167,139,250,.15);
+    font-size: 19px;
+}
+
+.type-text strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.type-text small {
+    color: #b8a9cc;
+    font-size: 10px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: #d8cbea;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a78bfa;
+}
+
+.note {
+    font-size: 11px;
+    color: #b8a9cc;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    color: #9f91b3;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+@media(max-width: 750px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="topbar">
+        <div class="brand">Result<span>Book</span></div>
+        <a href="student.html" class="back-btn">← Back to Portal</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-label">STUDENT EXAMINATION SERVICES</span>
+        <h1>Examination Incident Management</h1>
+        <p>Report examination-related issues and track their resolution through the ResultBook support system.</p>
+    </section>
+
+    <div class="info-banner">
+        ℹ️ <strong>Important:</strong> Please provide accurate examination details and a clear description of your issue. Your complaint will be reviewed by the examination administration.
+    </div>
+
+    <div class="main-grid">
+
+        <!-- INCIDENT FORM -->
+        <section class="panel">
+
+            <h2>📝 Submit an Incident</h2>
+            <p class="panel-subtitle">Fill in the details below to register your examination complaint.</p>
+
+            <form id="incidentForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="studentName">Student Name *</label>
+                        <input type="text" id="studentName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="rollNumber">Roll Number *</label>
+                        <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="course">Course *</label>
+                        <select id="course" required>
+                            <option value="">Select course</option>
+                            <option>B.Tech CSE</option>
+                            <option>B.Tech IT</option>
+                            <option>BCA</option>
+                            <option>MCA</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="semester">Semester *</label>
+                        <select id="semester" required>
+                            <option value="">Select semester</option>
+                            <option>1st Semester</option>
+                            <option>2nd Semester</option>
+                            <option>3rd Semester</option>
+                            <option>4th Semester</option>
+                            <option>5th Semester</option>
+                            <option>6th Semester</option>
+                            <option>7th Semester</option>
+                            <option>8th Semester</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="examType">Examination Type *</label>
+                        <select id="examType" required>
+                            <option value="">Select examination</option>
+                            <option>Mid Semester</option>
+                            <option>End Semester</option>
+                            <option>Practical Examination</option>
+                            <option>Internal Assessment</option>
+                            <option>Supplementary Examination</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="examDate">Examination Date</label>
+                        <input type="date" id="examDate">
+                    </div>
+
+                    <div class="field full">
+                        <label for="incidentType">Incident Category *</label>
+                        <select id="incidentType" required>
+                            <option value="">Choose incident category</option>
+                            <option>Unfair Means (UFM) Case</option>
+                            <option>Attendance Discrepancy</option>
+                            <option>Missing Marks</option>
+                            <option>Incorrect Marks Entry</option>
+                            <option>Examination Centre Issue</option>
+                            <option>Question Paper Issue</option>
+                            <option>Other Examination Complaint</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label for="subject">Subject / Paper Name</label>
+                        <input type="text" id="subject" placeholder="Enter subject name or paper code">
+                    </div>
+
+                    <div class="field full">
+                        <label for="description">Incident Description *</label>
+                        <textarea id="description" placeholder="Explain your examination issue in detail..." required minlength="20"></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label for="evidence">Upload Supporting Document (Optional)</label>
+                        <div class="file-box">
+                            <p>📎 Attach your admit card, marksheet or other supporting document.</p>
+                            <input type="file" id="evidence" accept=".jpg,.jpeg,.png,.pdf">
+                            <p>Allowed formats: JPG, PNG, PDF</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Incident Report →
+                </button>
+
+                <p class="note">
+                    * Required fields. Please ensure that the information submitted is accurate.
+                </p>
+
+            </form>
+        </section>
+
+        <!-- INFORMATION PANEL -->
+        <aside>
+
+            <section class="panel side-card">
+                <h2>Incident Categories</h2>
+                <p class="panel-subtitle">Types of issues you can report.</p>
+
+                <div class="incident-type">
+                    <div class="type-icon">⚖️</div>
+                    <div class="type-text">
+                        <strong>Unfair Means Cases</strong>
+                        <small>Report or respond to examination misconduct matters.</small>
+                    </div>
+                </div>
+
+                <div class="incident-type">
+                    <div class="type-icon">📅</div>
+                    <div class="type-text">
+                        <strong>Attendance Issues</strong>
+                        <small>Incorrectly marked absent or attendance mismatch.</small>
+                    </div>
+                </div>
+
+                <div class="incident-type">
+                    <div class="type-icon">📊</div>
+                    <div class="type-text">
+                        <strong>Missing Marks</strong>
+                        <small>Marks missing from the published result.</small>
+                    </div>
+                </div>
+
+                <div class="incident-type">
+                    <div class="type-icon">📢</div>
+                    <div class="type-text">
+                        <strong>Other Complaints</strong>
+                        <small>Other examination-related difficulties.</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Resolution Process</h2>
+                <p class="panel-subtitle">Your complaint will follow these stages.</p>
+
+                <div class="status-item">
+                    <span class="status-dot"></span>
+                    <span><strong>Submitted</strong> – Complaint registered</span>
+                </div>
+
+                <div class="status-item">
+                    <span class="status-dot"></span>
+                    <span><strong>Under Review</strong> – Admin/Teacher reviewing</span>
+                </div>
+
+                <div class="status-item">
+                    <span class="status-dot"></span>
+                    <span><strong>Resolved</strong> – Resolution recorded</span>
+                </div>
+
+                <div class="status-item">
+                    <span class="status-dot"></span>
+                    <span><strong>Rejected</strong> – Complaint not approved</span>
+                </div>
+
+                <p class="note">
+                    Your complaint status and resolution remarks will be available after the backend tracking system is connected.
+                </p>
+            </section>
+
+        </aside>
+
+    </div>
+
+    <footer class="footer">
+        © 2026 ResultBook | Student Result Management System
+    </footer>
+
+</div>
+
+<script>
+document.getElementById("incidentForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const file = document.getElementById("evidence").files[0];
+
+    if (file && file.size > 5 * 1024 * 1024) {
+        alert("File size must be less than 5 MB.");
+        return;
+    }
+
+    alert("Your form design is working! PHP and database connection will be added in the next step.");
+});
+</script>
+
+</body>
+</html>
